@@ -1315,9 +1315,9 @@ INSTANTIATE_TEST_SUITE_P(ClientMultipleEndpointsWithDefaultPort, ConnectionSucce
     ::testing::Values(ClientCase::ParamType{
         ClientOptions()
             .SetEndpoints({
-                      {"somedeadhost"}
+                      {"somedeadhost", 9000}
                     , {"deadaginghost", 1245}
-                    , {"localhost"}
+                    , {"localhost", 9000}
                     , {"noalocalhost", 6784}
                 })
             .SetUser(           getEnvOrDefault("CLICKHOUSE_USER",     "default"))
@@ -1401,10 +1401,10 @@ INSTANTIATE_TEST_SUITE_P(ResetConnectionClientTest, ResetConnectionTestCase,
     ::testing::Values(ResetConnectionTestCase::ParamType {
         ClientOptions()
             .SetEndpoints({
-                     {"localhost", 9000}
+                     {"localhost"}
                     ,{"somedeadhost",  1245}
                     ,{"noalocalhost",  6784}
-                    ,{"127.0.0.1", 9000}
+                    ,{"127.0.0.1"}
                 })
             .SetUser(           getEnvOrDefault("CLICKHOUSE_USER",     "default"))
             .SetPassword(       getEnvOrDefault("CLICKHOUSE_PASSWORD", ""))
